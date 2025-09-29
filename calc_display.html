@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Calc Display</title>
+  <link rel="stylesheet" href="calc_display.css">
+</head>
+<body>
+  <input id="expr" readonly>
+
+  <script>
+  const allowed = window.location.origin;
+  window.addEventListener('message', function(ev){
+    if (ev.origin !== allowed) return;
+    const data = ev.data;
+    if (data && data.type === 'key') {
+      const exprEl = document.getElementById('expr');
+      if (data.key === '=') {
+        // compute result safely: only digits, + and - and whitespace allowed
+        const safe = exprEl.value.replace(/[^0-9+\-\s]/g,'');
+        try {
+          const tokens = safe.match(/[-+]?\d+/g);
+          let result = 0;
+          if (tokens) {
+            result = tokens.reduce((acc,v)=> acc + parseInt(v,10), 0);
+          }
+          exprEl.value = result;
+        } catch(e){
+          exprEl.value = 'ERR';
+        }
+      } else if (data.key === 'C') {
+        exprEl.value = '';
+      } else {
+        exprEl.value += data.key;
+      }
+    }
+  });
+  </script>
+</body>
+</html>

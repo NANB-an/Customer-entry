@@ -1,0 +1,70 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+#pad {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+#pad > div {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+button {
+  flex: 1;
+  padding: 14px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: #e0e0e0;
+  box-shadow: 0 3px #bbb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #d6d6d6;
+}
+
+button:active {
+  background: #c0c0c0;
+  box-shadow: 0 1px #999;
+  transform: translateY(2px);
+}
+
+/* Special styling */
+.op {
+  background: #ffcc80;
+}
+
+.op:hover {
+  background: #ffb74d;
+}
+
+.eq {
+  background: #81c784;
+}
+
+.eq:hover {
+  background: #66bb6a;
+}
+
+.action {
+  background: #e57373;
+  color: white;
+}
+
+.action:hover {
+  background: #ef5350;
+}
+
+.zero {
+  flex: 2;
+}
